@@ -33,20 +33,20 @@ func parsePackage(data string) (int, time.Duration, error) {
 		return 0, 0, fmt.Errorf("количество шагов должно быть больше 0")
 	}
 
-	duractionStr := parts[1]
-	duractions, err := time.ParseDuration(duractionStr)
+	durationStr := parts[1]
+	duration, err := time.ParseDuration(durationStr)
 	if err != nil {
 		return 0, 0, err
 	}
-	if duractions <= 0 {
+	if duration <= 0 {
 		return 0, 0, fmt.Errorf("продолжительность должна быть положительной")
 	}
 
-	return steps, duractions, nil
+	return steps, duration, nil
 }
 
 func DayActionInfo(data string, weight, height float64) string {
-	steps, duraction, err := parsePackage(data)
+	steps, duration, err := parsePackage(data)
 	if err != nil {
 		log.Println(err)
 		return ""
@@ -60,7 +60,7 @@ func DayActionInfo(data string, weight, height float64) string {
 	distanceKm := distanceMetr / mInKm
 
 	//Доделать ккал
-	kcal, err := spentcalories.WalkingSpentCalories(steps, weight, height, duraction)
+	kcal, err := spentcalories.WalkingSpentCalories(steps, weight, height, duration)
 	if err != nil {
 		return ""
 	}
